@@ -11,6 +11,7 @@ import {
   Snackbar,
   TextField,
   Typography,
+  Box,
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -116,22 +117,43 @@ const CreateTrip = () => {
     mutation.mutate(data);
   };
 
+  const fieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 2,
+      bgcolor: "#ffffff",
+    },
+    "& .MuiInputLabel-root": {
+      color: "#64748b",
+    },
+  };
+
   return (
     <Container maxWidth="md" sx={{ py: 6 }}>
-      <Typography
-        variant="h3"
-        sx={{
-          fontWeight: 700,
-          mb: 4,
-        }}
-      >
-        Create Your Trip
-      </Typography>
+      <Box sx={{ mb: 4, textAlign: "center" }}>
+        <Typography
+          variant="h3"
+          sx={{
+            fontWeight: 800,
+            color: "#172554",
+            fontSize: { xs: "2rem", md: "2.8rem" },
+            mb: 1.5,
+          }}
+        >
+          Plan Your Next Adventure
+        </Typography>
+
+        <Typography sx={{ color: "#64748b", fontSize: "1rem" }}>
+          Tell us your preferences and let TripWise create your perfect trip.
+        </Typography>
+      </Box>
 
       <Paper
-        elevation={3}
+        elevation={0}
         sx={{
-          p: 4,
+          p: { xs: 2.5, md: 4 },
+          border: "1px solid #e2e8f0",
+          borderRadius: 4,
+          boxShadow: "0 12px 35px rgba(15,23,42,0.06)",
         }}
       >
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -139,6 +161,7 @@ const CreateTrip = () => {
             fullWidth
             label="Destination"
             margin="normal"
+            sx={fieldStyles}
             error={!!errors.destination}
             helperText={errors.destination?.message}
             {...register("destination")}
@@ -149,6 +172,7 @@ const CreateTrip = () => {
             label="Budget"
             type="number"
             margin="normal"
+            sx={fieldStyles}
             error={!!errors.budget}
             helperText={errors.budget?.message}
             {...register("budget", {
@@ -160,6 +184,7 @@ const CreateTrip = () => {
             fullWidth
             type="date"
             margin="normal"
+            sx={fieldStyles}
             label="Start Date"
             slotProps={{
               inputLabel: {
@@ -175,6 +200,7 @@ const CreateTrip = () => {
             fullWidth
             type="date"
             margin="normal"
+            sx={fieldStyles}
             label="End Date"
             slotProps={{
               inputLabel: {
@@ -191,6 +217,7 @@ const CreateTrip = () => {
             label="Number of Travelers"
             type="number"
             margin="normal"
+            sx={fieldStyles}
             error={!!errors.travelers}
             helperText={errors.travelers?.message}
             {...register("travelers", {
@@ -207,7 +234,12 @@ const CreateTrip = () => {
             {...register("travelType")}
           /> */}
 
-          <FormControl fullWidth margin="normal" error={!!errors.travelType}>
+          <FormControl
+            fullWidth
+            margin="normal"
+            error={!!errors.travelType}
+            sx={fieldStyles}
+          >
             <InputLabel id="travel-type-label">Travel Type</InputLabel>
 
             <Controller
@@ -242,7 +274,20 @@ const CreateTrip = () => {
             type="submit"
             variant="contained"
             fullWidth
-            sx={{ mt: 3 }}
+            sx={{
+              mt: 3,
+              py: 1.5,
+              borderRadius: 2.5,
+              bgcolor: "#2563eb",
+              fontWeight: 700,
+              fontSize: "1rem",
+              textTransform: "none",
+              boxShadow: "none",
+              "&:hover": {
+                bgcolor: "#1d4ed8",
+                boxShadow: "0 5px 15px rgba(37,99,235,0.2)",
+              },
+            }}
             disabled={mutation.isPending}
           >
             {mutation.isPending ? "Creating Trip..." : "Create Trip"}
